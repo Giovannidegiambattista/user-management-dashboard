@@ -1,0 +1,62 @@
+<div class="app-header">
+  <div class="app-header-left">
+    <img src="/images/post.png" alt="PostPickr Logo" />
+    <p class="app-name">Utenti PostPickr</p>
+    <div class="search-wrapper">
+      <input
+        class="search-input"
+        type="text"
+        placeholder="Cerca Nome, Email, Città, Nome Azienda..."
+        [value]="searchService.searchTerm()"
+        (input)="onSearch($event)"
+      />
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="20"
+        height="20"
+        fill="none"
+        stroke="currentColor"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        stroke-width="2"
+        viewBox="0 0 24 24"
+      >
+        <circle cx="11" cy="11" r="8"></circle>
+        <path d="M21 21l-4.35-4.35"></path>
+      </svg>
+    </div>
+  </div>
+
+  <div class="app-header-right">
+    <button
+      class="mode-switch"
+      title="Switch Theme"
+      [class.active]="isDark"
+      (click)="toggleTheme()"
+    >
+      <svg
+        class="moon"
+        fill="none"
+        stroke="currentColor"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        stroke-width="2"
+        width="24"
+        height="24"
+        viewBox="0 0 24 24"
+      >
+        <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+      </svg>
+    </button>
+    <button class="profile-btn">
+      <img src="/images/profilo.jpeg" alt="Profile" />
+      <a
+        href="https://giodegiamba.it"
+        target="_blank"
+        style="color: var(--main-color); font-size: 16px; font-weight: 700; text-decoration: none"
+      >
+        Giovanni de Giambattista</a
+      >
+    </button>
+  </div>
+</div>

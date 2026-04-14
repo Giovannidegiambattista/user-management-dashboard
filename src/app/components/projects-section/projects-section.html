@@ -1,0 +1,98 @@
+<!-- PROJECTS -->
+<div class="projects-section">
+  <div class="projects-section-header">
+    <p>Lista Utenti</p>
+    <p class="time">{{ currentDate }}</p>
+  </div>
+
+  <div class="projects-section-line">
+    <div class="projects-status">
+      <div class="item-status">
+        <span class="status-number">{{ totalUsers() }}</span>
+        <span>Utenti Registrati </span>
+      </div>
+
+      <div class="item-status">
+        <span class="status-number">{{ totalPosts() }}</span>
+        <span>Post Totali</span>
+      </div>
+
+      <div class="item-status">
+        <span class="status-number">{{ totalNetEmails() }}</span>
+        <span>.net Email</span>
+      </div>
+
+      <div class="item-status">
+        <span class="status-number">{{ totalComEmails() }}</span>
+        <span>.com Email</span>
+      </div>
+    </div>
+
+  
+  </div>
+
+  <div class="projects-insights" *ngIf="longestPostInsight() as insight">
+    <p>
+      Post più lungo scritto da:
+      <strong>{{ insight.userName }}</strong>
+      ({{ insight.titleLength }} caratteri)
+    </p>
+  </div>
+
+  <div
+    class="project-boxes jsGridView"
+  >
+    <div *ngIf="loading()" class="empty-state">Caricamento utenti...</div>
+
+    <div *ngIf="error()" class="empty-state">
+      {{ error() }}
+    </div>
+
+    <div *ngIf="!loading() && !error() && visibleUsers().length === 0" class="empty-state">
+      Nessun utente da visualizzare.
+    </div>
+
+    <div class="project-box-wrapper" *ngFor="let user of visibleUsers()">
+      <div class="project-box" [style.backgroundColor]="user.backgroundColor">
+        <div class="project-box-header">
+          <span>📍{{ user.city }}</span>
+         
+        </div>
+
+        <div class="project-box-content-header">
+          <p class="box-content-header">{{ user.name }}</p>
+          <p class="box-content-subheader">{{ user.email }}</p>
+          <p class="box-content-header">{{ user.companyName }}</p>
+        </div>
+
+        <div class="box-progress-wrapper">
+          <p class="box-progress-header">Post Associati</p>
+
+          <div class="box-progress-bar">
+            <span
+              class="box-progress"
+              [style.width.%]="user.progress"
+              [style.backgroundColor]="user.progressColor"
+            ></span>
+          </div>
+
+          <p class="box-progress-percentage">{{ user.postsCount }} post - {{ user.progress }}%</p>
+        </div>
+
+        <div class="project-box-footer">
+          <button
+            class="delete-button delete-btn"
+            [style.color]="user.progressColor"
+            type="button"
+            (click)="deleteUser(user.id)"
+          >
+            Elimina
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<br>
+
+
